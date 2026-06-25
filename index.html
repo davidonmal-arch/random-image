@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Image</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a1a;
+            gap: 20px;
+            padding: 20px;
+        }
+        img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transition: opacity 0.3s ease;
+        }
+        img.loading {
+            opacity: 0;
+        }
+        button {
+            padding: 12px 32px;
+            font-size: 16px;
+            font-family: system-ui, sans-serif;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <img id="image" class="loading" alt="Random image">
+    <button id="btn">Next Image</button>
+
+    <script>
+        const img = document.getElementById('image');
+        const btn = document.getElementById('btn');
+
+        function loadImage() {
+            img.classList.add('loading');
+            const timestamp = Date.now();
+            const randomWidth = 800 + Math.floor(Math.random() * 800);
+            const randomHeight = 600 + Math.floor(Math.random() * 600);
+            img.src = `https://picsum.photos/seed/${timestamp}/${randomWidth}/${randomHeight}`;
+            img.onload = () => img.classList.remove('loading');
+            img.onerror = () => {
+                img.src = `https://picsum.photos/${randomWidth}/${randomHeight}?t=${timestamp}`;
+            };
+        }
+
+        btn.addEventListener('click', loadImage);
+        loadImage();
+    </script>
+</body>
+</html>
